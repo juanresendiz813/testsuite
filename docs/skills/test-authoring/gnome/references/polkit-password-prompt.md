@@ -181,3 +181,18 @@ would. It is tagged `@app_install`, which gets the same GUI sandbox hooks as
   `${results_dir}/chairlift-collection-install-<id>.txt` and fails. That file
   is the evidence a Homebrew or GitHub outage is judged from; an outage is
   recorded, never a pass.
+
+## Values Control Center rewrites (chairlift suite)
+
+Compare a row with what it should say on this image, never with a copy of
+ChairLift's logic, which passes when ChairLift is wrong. Since chairlift
+865cfdd0 an `issues` link on host `issues.projectbluefin.io` opens the image's
+new-issue form; other links open as configured. `help_maintenance_steps.py`
+keeps its own `INTENDED_REPORT_REPOS`, keyed by the exact `image-name` in
+`/usr/share/ublue-os/image-info.json`, then the `image-ref` repository; a
+Bluefin name with an `lts*` `image-tag` is Bluefin LTS. A missing or unusable
+descriptor, or an unlisted image under `ghcr.io/ublue-os/` or
+`ghcr.io/projectbluefin/`, fails the step; only an image outside those
+organisations expects the configured URL. ChairLift currently sends Utah (`image-name`
+`utah`, ref under `ghcr.io/projectbluefin/`) to `ublue-os/bluefin`, so the
+scenario fails on Utah until ChairLift uses `projectbluefin/utah`.
